@@ -28,7 +28,7 @@
 
 | № | Модуль | Основні теми та інструменти | Директорія | Статус |
 | :-: | :--- | :--- | :--- | :-: |
-| 01 | **Вступ до DevOps** | SDLC, Agile, Waterfall, Kanban | [`./01-intro-to-devops`](./01-intro-to-devops) | ⬜ Очікується |
+| 01 | **Вступ до DevOps** | SDLC, Agile, Waterfall, Kanban | [`./01-intro-to-devops`](./01-intro-to-devops) | ✅ Виконано |
 | 02 | **Основи Linux** | CLI, `systemd`, `cgroups`, Chrony, SSHD, користувачі, віртуалізація | [`./02-linux-basics`](./02-linux-basics) | ⬜ Очікується |
 | 03 | **Основи мережі** | Мережеві моделі, протоколи, DNS, маршрутизація, безпека | [`./03-networking`](./03-networking) | ⬜ Очікується |
 | 04 | **Керування версіями з Git** | Git, гілкування, Git Flow, налаштування GitLab | [`./04-git`](./04-git) | ⬜ Очікується |
