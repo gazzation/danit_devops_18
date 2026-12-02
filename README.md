@@ -60,4 +60,4 @@
 
 * **Ім'я:** [Viacheslav Tverdokhlib]
 * **GitHub:** [@gazzation](https://github.com/gazzation)
-* **LinkedIn:** [Твій профіль LinkedIn](https://linkedin.com/in/slava.tverdokhlib)
+* **LinkedIn:** [LinkedIn](https://linkedin.com/in/slava.tverdokhlib)
