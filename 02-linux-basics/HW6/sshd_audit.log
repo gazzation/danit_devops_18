@@ -1,0 +1,333 @@
+# Testing SSHD with debug mode and custom configuration file for port 3333 and john user with password authentication
+
+$ sudo /usr/sbin/sshd -d -f /etc/ssh/sshd_config_3333
+debug1: sshd version OpenSSH_10.0, OpenSSL 3.5.10 1 Dec 2026
+debug1: private host key #0: ssh-rsa SHA256:yPuLlV0qtQ8AU9DO4EJrLoeKQ53G8CuRPxU2xiVKOj8
+debug1: private host key #1: ecdsa-sha2-nistp256 SHA256:Ywe3draUAdEpiuCorTU2l/855pOuNTkPgdbZVqze5A8
+debug1: private host key #2: ssh-ed25519 SHA256:4EM2c/cdVJ3vDbAKdBAGoze1k6RnTukwXOCwyVnV5AE
+debug1: rexec_argv[1]='-d'
+debug1: rexec_argv[2]='-f'
+debug1: rexec_argv[3]='/etc/ssh/sshd_config_3333'
+debug1: Set /proc/self/oom_score_adj from 0 to -1000
+debug1: Bind to port 3333 on 0.0.0.0.
+Server listening on 0.0.0.0 port 3333.
+debug1: Server will not fork when running in debugging mode.
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.0, OpenSSL 3.5.10 1 Dec 2026
+debug1: network sockets: 6, 6
+Connection from 37.57.89.15 port 33948 on 172.31.47.92 port 3333 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+debug1: Remote protocol version 2.0, remote software version OpenSSH_10.6
+debug1: compat_banner: match: OpenSSH_10.6 pat OpenSSH* compat 0x04000000
+debug1: network sockets: 5, 5 [preauth]
+debug1: mm_answer_state: config len 283
+debug1: sshd-auth version OpenSSH_10.0, OpenSSL 3.5.10 1 Dec 2026
+debug1: permanently_set_uid: 989/65534 [preauth]
+debug1: list_hostkey_types: rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519 [preauth]
+debug1: SSH2_MSG_KEXINIT sent [preauth]
+debug1: SSH2_MSG_KEXINIT received [preauth]
+debug1: kex: algorithm: mlkem768x25519-sha256 [preauth]
+debug1: kex: host key algorithm: ssh-ed25519 [preauth]
+debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: expecting SSH2_MSG_KEX_ECDH_INIT [preauth]
+debug1: SSH2_MSG_KEX_ECDH_INIT received [preauth]
+debug1: mm_answer_sign: hostkey ssh-ed25519 index 2
+debug1: ssh_packet_send2_wrapped: resetting send seqnr 3 [preauth]
+debug1: rekey out after 134217728 blocks [preauth]
+debug1: SSH2_MSG_NEWKEYS sent [preauth]
+debug1: Sending SSH2_MSG_EXT_INFO [preauth]
+debug1: expecting SSH2_MSG_NEWKEYS [preauth]
+debug1: ssh_packet_read_poll2: resetting read seqnr 3 [preauth]
+debug1: SSH2_MSG_NEWKEYS received [preauth]
+debug1: rekey in after 134217728 blocks [preauth]
+debug1: KEX done [preauth]
+debug1: SSH2_MSG_EXT_INFO received [preauth]
+debug1: kex_ext_info_check_ver: ext-info-in-auth@openssh.com=<0> [preauth]
+debug1: userauth-request for user john service ssh-connection method none [preauth]
+debug1: attempt 0 failures 0 [preauth]
+debug1: kex_server_update_ext_info: Sending SSH2_MSG_EXT_INFO [preauth]
+debug1: PAM: initializing for "john" with service "sshd"
+debug1: PAM: setting PAM_RHOST to "37.57.89.15"
+debug1: PAM: setting PAM_TTY to "ssh"
+debug1: userauth-request for user john service ssh-connection method keyboard-interactive [preauth]
+debug1: attempt 1 failures 0 [preauth]
+debug1: keyboard-interactive devs  [preauth]
+debug1: auth2_challenge: user=john devs= [preauth]
+debug1: kbdint_alloc: devices 'pam' [preauth]
+debug1: auth2_challenge_start: trying authentication method 'pam' [preauth]
+Postponed keyboard-interactive for john from 37.57.89.15 port 33948 ssh2 [preauth]
+debug1: do_pam_account: called
+debug1: PAM: num PAM env strings 2
+Postponed keyboard-interactive/pam for john from 37.57.89.15 port 33948 ssh2 [preauth]
+debug1: do_pam_account: called
+Accepted keyboard-interactive/pam for john from 37.57.89.15 port 33948 ssh2
+debug1: monitor_child_preauth: user john authenticated by privileged process
+debug1: monitor_read_log: child log fd closed
+debug1: PAM: establishing credentials
+User child is on pid 1327
+debug1: SELinux support disabled
+debug1: PAM: establishing credentials
+debug1: permanently_set_uid: 1001/1001
+debug1: rekey in after 134217728 blocks
+debug1: rekey out after 134217728 blocks
+debug1: ssh_packet_set_postauth: called
+debug1: active: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+debug1: Entering interactive session for SSH2.
+debug1: server_init_dispatch
+debug1: server_input_channel_open: ctype session rchan 0 win 1048576 max 16384
+debug1: input_session_request
+debug1: channel 0: new session [server-session] (inactive timeout: 0)
+debug1: session_new: session 0
+debug1: session_open: channel 0
+debug1: session_open: session 0: link with channel 0
+debug1: server_input_channel_open: confirm session
+debug1: server_input_global_request: rtype no-more-sessions@openssh.com want_reply 0
+debug1: server_input_channel_req: channel 0 request pty-req reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req pty-req
+debug1: Allocating pty.
+debug1: session_new: session 0
+debug1: SELinux support disabled
+debug1: session_pty_req: session 0 alloc /dev/pts/2
+debug1: server_input_channel_req: channel 0 request shell reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req shell
+Starting session: shell on pts/2 for john from 37.57.89.15 port 33948 id 0
+debug1: Setting controlling tty using TIOCSCTTY.
+debug1: Received SIGCHLD.
+debug1: session_by_pid: pid 1328
+debug1: session_exit_message: session 0 channel 0 pid 1328 exit 0
+debug1: session_exit_message: release channel 0
+debug1: session_by_tty: session 0 tty /dev/pts/2
+debug1: session_pty_cleanup2: session 0 release /dev/pts/2
+syslogin_perform_logout: logout() returned an error
+Received disconnect from 37.57.89.15 port 33948:11: disconnected by user
+Disconnected from user john 37.57.89.15 port 33948
+debug1: do_cleanup
+debug1: temporarily_use_uid: 1001/1001 (e=1001/1001)
+debug1: restore_uid: (unprivileged)
+debug1: mm_reap: preauth child exited with status 255
+debug1: do_cleanup
+debug1: PAM: cleanup
+debug1: PAM: closing session
+debug1: PAM: deleting credentials
+debug1: temporarily_use_uid: 1001/1001 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: audit_event: unhandled event 12
+
+
+# Testing SSHD with debug mode and custom configuration file for port 3333 and admin user with key-based authentication
+
+$ sudo /usr/sbin/sshd -d -f /etc/ssh/sshd_config_3333
+debug1: sshd version OpenSSH_10.0, OpenSSL 3.5.10 1 Dec 2026
+debug1: private host key #0: ssh-rsa SHA256:yPuLlV0qtQ8AU9DO4EJrLoeKQ53G8CuRPxU2xiVKOj8
+debug1: private host key #1: ecdsa-sha2-nistp256 SHA256:Ywe3draUAdEpiuCorTU2l/855pOuNTkPgdbZVqze5A8
+debug1: private host key #2: ssh-ed25519 SHA256:4EM2c/cdVJ3vDbAKdBAGoze1k6RnTukwXOCwyVnV5AE
+debug1: rexec_argv[1]='-d'
+debug1: rexec_argv[2]='-f'
+debug1: rexec_argv[3]='/etc/ssh/sshd_config_3333'
+debug1: Set /proc/self/oom_score_adj from 0 to -1000
+debug1: Bind to port 3333 on 0.0.0.0.
+Server listening on 0.0.0.0 port 3333.
+debug1: Server will not fork when running in debugging mode.
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.0, OpenSSL 3.5.10 1 Dec 2026
+debug1: network sockets: 6, 6
+Connection from 37.57.89.15 port 45504 on 172.31.47.92 port 3333 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+debug1: Remote protocol version 2.0, remote software version OpenSSH_10.6
+debug1: compat_banner: match: OpenSSH_10.6 pat OpenSSH* compat 0x04000000
+debug1: network sockets: 5, 5 [preauth]
+debug1: mm_answer_state: config len 283
+debug1: sshd-auth version OpenSSH_10.0, OpenSSL 3.5.10 1 Dec 2026
+debug1: permanently_set_uid: 989/65534 [preauth]
+debug1: list_hostkey_types: rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519 [preauth]
+debug1: SSH2_MSG_KEXINIT sent [preauth]
+debug1: SSH2_MSG_KEXINIT received [preauth]
+debug1: kex: algorithm: mlkem768x25519-sha256 [preauth]
+debug1: kex: host key algorithm: ssh-ed25519 [preauth]
+debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: expecting SSH2_MSG_KEX_ECDH_INIT [preauth]
+debug1: SSH2_MSG_KEX_ECDH_INIT received [preauth]
+debug1: mm_answer_sign: hostkey ssh-ed25519 index 2
+debug1: ssh_packet_send2_wrapped: resetting send seqnr 3 [preauth]
+debug1: rekey out after 134217728 blocks [preauth]
+debug1: SSH2_MSG_NEWKEYS sent [preauth]
+debug1: Sending SSH2_MSG_EXT_INFO [preauth]
+debug1: expecting SSH2_MSG_NEWKEYS [preauth]
+debug1: ssh_packet_read_poll2: resetting read seqnr 3 [preauth]
+debug1: SSH2_MSG_NEWKEYS received [preauth]
+debug1: rekey in after 134217728 blocks [preauth]
+debug1: KEX done [preauth]
+debug1: SSH2_MSG_EXT_INFO received [preauth]
+debug1: kex_ext_info_check_ver: ext-info-in-auth@openssh.com=<0> [preauth]
+debug1: userauth-request for user admin service ssh-connection method none [preauth]
+debug1: attempt 0 failures 0 [preauth]
+debug1: kex_server_update_ext_info: Sending SSH2_MSG_EXT_INFO [preauth]
+debug1: PAM: initializing for "admin" with service "sshd"
+debug1: PAM: setting PAM_RHOST to "37.57.89.15"
+debug1: PAM: setting PAM_TTY to "ssh"
+debug1: userauth-request for user admin service ssh-connection method publickey [preauth]
+debug1: attempt 1 failures 0 [preauth]
+debug1: userauth_pubkey: publickey test pkalg ssh-ed25519 pkblob ED25519 SHA256:qT1dzLS0qsAZy1xpIodkIk6V0fn+1VDMbg1L8PmSelk [preauth]
+debug1: temporarily_use_uid: 1000/1000 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: temporarily_use_uid: 1000/1000 (e=0/0)
+debug1: trying public key file /home/admin/.ssh/authorized_keys
+debug1: fd 7 clearing O_NONBLOCK
+debug1: /home/admin/.ssh/authorized_keys:1: matching key found: ED25519 SHA256:qT1dzLS0qsAZy1xpIodkIk6V0fn+1VDMbg1L8PmSelk
+debug1: /home/admin/.ssh/authorized_keys:1: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+Accepted key ED25519 SHA256:qT1dzLS0qsAZy1xpIodkIk6V0fn+1VDMbg1L8PmSelk found at /home/admin/.ssh/authorized_keys:1
+debug1: restore_uid: 0/0
+Postponed publickey for admin from 37.57.89.15 port 45504 ssh2 [preauth]
+debug1: userauth-request for user admin service ssh-connection method publickey-hostbound-v00@openssh.com [preauth]
+debug1: attempt 2 failures 0 [preauth]
+debug1: temporarily_use_uid: 1000/1000 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: temporarily_use_uid: 1000/1000 (e=0/0)
+debug1: trying public key file /home/admin/.ssh/authorized_keys
+debug1: fd 7 clearing O_NONBLOCK
+debug1: /home/admin/.ssh/authorized_keys:1: matching key found: ED25519 SHA256:qT1dzLS0qsAZy1xpIodkIk6V0fn+1VDMbg1L8PmSelk
+debug1: /home/admin/.ssh/authorized_keys:1: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+Accepted key ED25519 SHA256:qT1dzLS0qsAZy1xpIodkIk6V0fn+1VDMbg1L8PmSelk found at /home/admin/.ssh/authorized_keys:1
+debug1: restore_uid: 0/0
+debug1: auth_activate_options: setting new authentication options
+debug1: do_pam_account: called
+Accepted publickey for admin from 37.57.89.15 port 45504 ssh2: ED25519 SHA256:qT1dzLS0qsAZy1xpIodkIk6V0fn+1VDMbg1L8PmSelk
+debug1: monitor_child_preauth: user admin authenticated by privileged process
+debug1: auth_activate_options: setting new authentication options [preauth]
+debug1: monitor_read_log: child log fd closed
+debug1: PAM: establishing credentials
+User child is on pid 1348
+debug1: SELinux support disabled
+debug1: PAM: establishing credentials
+debug1: permanently_set_uid: 1000/1000
+debug1: rekey in after 134217728 blocks
+debug1: rekey out after 134217728 blocks
+debug1: ssh_packet_set_postauth: called
+debug1: active: key options: agent-forwarding port-forwarding pty user-rc x11-forwarding
+debug1: Entering interactive session for SSH2.
+debug1: server_init_dispatch
+debug1: server_input_channel_open: ctype session rchan 0 win 1048576 max 16384
+debug1: input_session_request
+debug1: channel 0: new session [server-session] (inactive timeout: 0)
+debug1: session_new: session 0
+debug1: session_open: channel 0
+debug1: session_open: session 0: link with channel 0
+debug1: server_input_channel_open: confirm session
+debug1: server_input_global_request: rtype no-more-sessions@openssh.com want_reply 0
+debug1: server_input_channel_req: channel 0 request pty-req reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req pty-req
+debug1: Allocating pty.
+debug1: session_new: session 0
+debug1: SELinux support disabled
+debug1: session_pty_req: session 0 alloc /dev/pts/2
+debug1: server_input_channel_req: channel 0 request shell reply 1
+debug1: session_by_channel: session 0 channel 0
+debug1: session_input_channel_req: session 0 req shell
+Starting session: shell on pts/2 for admin from 37.57.89.15 port 45504 id 0
+debug1: Setting controlling tty using TIOCSCTTY.
+
+
+# Testing SSHD with debug mode and custom configuration file for port 3333 and root user with key-based and password authentication
+
+sudo /usr/sbin/sshd -d -f /etc/ssh/sshd_config_3333
+debug1: sshd version OpenSSH_10.0, OpenSSL 3.5.10 1 Dec 2026
+debug1: private host key #0: ssh-rsa SHA256:yPuLlV0qtQ8AU9DO4EJrLoeKQ53G8CuRPxU2xiVKOj8
+debug1: private host key #1: ecdsa-sha2-nistp256 SHA256:Ywe3draUAdEpiuCorTU2l/855pOuNTkPgdbZVqze5A8
+debug1: private host key #2: ssh-ed25519 SHA256:4EM2c/cdVJ3vDbAKdBAGoze1k6RnTukwXOCwyVnV5AE
+debug1: rexec_argv[1]='-d'
+debug1: rexec_argv[2]='-f'
+debug1: rexec_argv[3]='/etc/ssh/sshd_config_3333'
+debug1: Set /proc/self/oom_score_adj from 0 to -1000
+debug1: Bind to port 3333 on 0.0.0.0.
+Server listening on 0.0.0.0 port 3333.
+debug1: Server will not fork when running in debugging mode.
+debug1: rexec start in 7 out 7 newsock 7 config_s 8/9
+debug1: sshd-session version OpenSSH_10.0, OpenSSL 3.5.10 1 Dec 2026
+debug1: network sockets: 6, 6
+Connection from 37.57.89.15 port 60104 on 172.31.47.92 port 3333 rdomain ""
+debug1: Local version string SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+debug1: Remote protocol version 2.0, remote software version OpenSSH_10.6
+debug1: compat_banner: match: OpenSSH_10.6 pat OpenSSH* compat 0x04000000
+debug1: network sockets: 5, 5 [preauth]
+debug1: mm_answer_state: config len 283
+debug1: sshd-auth version OpenSSH_10.0, OpenSSL 3.5.10 1 Dec 2026
+debug1: permanently_set_uid: 989/65534 [preauth]
+debug1: list_hostkey_types: rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519 [preauth]
+debug1: SSH2_MSG_KEXINIT sent [preauth]
+debug1: SSH2_MSG_KEXINIT received [preauth]
+debug1: kex: algorithm: mlkem768x25519-sha256 [preauth]
+debug1: kex: host key algorithm: ssh-ed25519 [preauth]
+debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: kex: server->client cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none [preauth]
+debug1: expecting SSH2_MSG_KEX_ECDH_INIT [preauth]
+debug1: SSH2_MSG_KEX_ECDH_INIT received [preauth]
+debug1: mm_answer_sign: hostkey ssh-ed25519 index 2
+debug1: ssh_packet_send2_wrapped: resetting send seqnr 3 [preauth]
+debug1: rekey out after 134217728 blocks [preauth]
+debug1: SSH2_MSG_NEWKEYS sent [preauth]
+debug1: Sending SSH2_MSG_EXT_INFO [preauth]
+debug1: expecting SSH2_MSG_NEWKEYS [preauth]
+debug1: ssh_packet_read_poll2: resetting read seqnr 3 [preauth]
+debug1: SSH2_MSG_NEWKEYS received [preauth]
+debug1: rekey in after 134217728 blocks [preauth]
+debug1: KEX done [preauth]
+debug1: SSH2_MSG_EXT_INFO received [preauth]
+debug1: kex_ext_info_check_ver: ext-info-in-auth@openssh.com=<0> [preauth]
+debug1: userauth-request for user root service ssh-connection method none [preauth]
+debug1: attempt 0 failures 0 [preauth]
+debug1: kex_server_update_ext_info: Sending SSH2_MSG_EXT_INFO [preauth]
+debug1: PAM: initializing for "root" with service "sshd"
+debug1: PAM: setting PAM_RHOST to "37.57.89.15"
+debug1: PAM: setting PAM_TTY to "ssh"
+debug1: userauth-request for user root service ssh-connection method publickey [preauth]
+debug1: attempt 1 failures 0 [preauth]
+debug1: userauth_pubkey: publickey test pkalg ssh-ed25519 pkblob ED25519 SHA256:qT1dzLS0qsAZy1xpIodkIk6V0fn+1VDMbg1L8PmSelk [preauth]
+debug1: temporarily_use_uid: 0/0 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: temporarily_use_uid: 0/0 (e=0/0)
+debug1: trying public key file /root/.ssh/authorized_keys
+debug1: fd 7 clearing O_NONBLOCK
+debug1: /root/.ssh/authorized_keys:1: matching key found: ED25519 SHA256:qT1dzLS0qsAZy1xpIodkIk6V0fn+1VDMbg1L8PmSelk
+debug1: /root/.ssh/authorized_keys:1: key options: command pty user-rc
+debug1: /root/.ssh/authorized_keys:1: forced command: "echo 'Please login as the user "admin" rather than the user "root".';echo;sleep 10;exit 142"
+Accepted key ED25519 SHA256:qT1dzLS0qsAZy1xpIodkIk6V0fn+1VDMbg1L8PmSelk found at /root/.ssh/authorized_keys:1
+debug1: restore_uid: 0/0
+Postponed publickey for root from 37.57.89.15 port 60104 ssh2 [preauth]
+debug1: userauth-request for user root service ssh-connection method publickey-hostbound-v00@openssh.com [preauth]
+debug1: attempt 2 failures 0 [preauth]
+debug1: temporarily_use_uid: 0/0 (e=0/0)
+debug1: restore_uid: 0/0
+debug1: temporarily_use_uid: 0/0 (e=0/0)
+debug1: trying public key file /root/.ssh/authorized_keys
+debug1: fd 7 clearing O_NONBLOCK
+debug1: /root/.ssh/authorized_keys:1: matching key found: ED25519 SHA256:qT1dzLS0qsAZy1xpIodkIk6V0fn+1VDMbg1L8PmSelk
+debug1: /root/.ssh/authorized_keys:1: key options: command pty user-rc
+debug1: /root/.ssh/authorized_keys:1: forced command: "echo 'Please login as the user "admin" rather than the user "root".';echo;sleep 10;exit 142"
+Accepted key ED25519 SHA256:qT1dzLS0qsAZy1xpIodkIk6V0fn+1VDMbg1L8PmSelk found at /root/.ssh/authorized_keys:1
+debug1: restore_uid: 0/0
+debug1: auth_activate_options: setting new authentication options
+ROOT LOGIN REFUSED FROM 37.57.89.15 port 60104
+Failed publickey for root from 37.57.89.15 port 60104 ssh2: ED25519 SHA256:qT1dzLS0qsAZy1xpIodkIk6V0fn+1VDMbg1L8PmSelk
+debug1: auth_activate_options: setting new authentication options [preauth]
+ROOT LOGIN REFUSED FROM 37.57.89.15 port 60104 [preauth]
+debug1: userauth-request for user root service ssh-connection method keyboard-interactive [preauth]
+debug1: attempt 3 failures 1 [preauth]
+debug1: keyboard-interactive devs  [preauth]
+debug1: auth2_challenge: user=root devs= [preauth]
+debug1: kbdint_alloc: devices 'pam' [preauth]
+debug1: auth2_challenge_start: trying authentication method 'pam' [preauth]
+Postponed keyboard-interactive for root from 37.57.89.15 port 60104 ssh2 [preauth]
+PAM: Authentication failure for root from 37.57.89.15
+Failed keyboard-interactive/pam for root from 37.57.89.15 port 60104 ssh2
+debug1: userauth-request for user root service ssh-connection method keyboard-interactive [preauth]
+debug1: attempt 4 failures 2 [preauth]
+debug1: keyboard-interactive devs  [preauth]
+debug1: auth2_challenge: user=root devs= [preauth]
+debug1: kbdint_alloc: devices 'pam' [preauth]
+debug1: auth2_challenge_start: trying authentication method 'pam' [preauth]
+Postponed keyboard-interactive for root from 37.57.89.15 port 60104 ssh2 [preauth]
